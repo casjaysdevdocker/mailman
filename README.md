@@ -19,8 +19,8 @@ dockermgr update mailman
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/mailman/mailman/latest/rootfs"
-mkdir -p "/var/lib/srv/$USER/docker/mailman/rootfs"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/mailman/mailman/latest/rootfs"
+mkdir -p "/srv/$USER/docker/mailman/rootfs"
 git clone "https://github.com/dockermgr/mailman" "$HOME/.local/share/CasjaysDev/dockermgr/mailman"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/mailman/rootfs/." "$dockerHome/"
 docker run -d \
@@ -47,8 +47,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=mailman
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/mailman/mailman/latest/rootfs/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/mailman/mailman/latest/rootfs/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/mailman/mailman/latest/rootfs/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/mailman/mailman/latest/rootfs/config:/config:z"
     ports:
       - 80:80
     restart: always
